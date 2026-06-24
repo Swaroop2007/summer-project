@@ -1,0 +1,139 @@
+<div class="page-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">CustomerHub</span>
+      </div>
+      <span class="header-subtitle">Customer Information Management</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <!-- Loading skeleton -->
+    <div *ngIf="isLoading" class="card skeleton-card">
+      <div class="skeleton-header"></div>
+      <div class="skeleton-field"></div>
+      <div class="skeleton-field short"></div>
+      <div class="skeleton-row">
+        <div class="skeleton-field"></div>
+        <div class="skeleton-field"></div>
+      </div>
+      <div class="skeleton-actions"></div>
+    </div>
+
+    <!-- Form card -->
+    <div *ngIf="!isLoading" class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Customer Profile</h2>
+          <p class="card-subtitle">View and edit customer account details below.</p>
+        </div>
+        <span class="badge" *ngIf="isDirty">Unsaved changes</span>
+      </div>
+
+      <app-notification [type]="notificationType" [message]="notificationMessage"></app-notification>
+
+      <form [formGroup]="form" (ngSubmit)="onSave()" novalidate>
+
+        <!-- Name -->
+        <div class="field-group">
+          <label class="field-label" for="name">
+            Full Name <span class="required">*</span>
+          </label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="field-input"
+            [class.is-error]="fieldError('name')"
+            placeholder="e.g. Jane Smith"
+            autocomplete="off"
+          />
+          <span class="field-error" *ngIf="fieldError('name')">{{ fieldError('name') }}</span>
+        </div>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label class="field-label" for="email">
+            Email Address <span class="required">*</span>
+          </label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            class="field-input"
+            [class.is-error]="fieldError('email')"
+            placeholder="e.g. jane@company.com"
+            autocomplete="off"
+          />
+          <span class="field-error" *ngIf="fieldError('email')">{{ fieldError('email') }}</span>
+        </div>
+
+        <!-- Status + Department row -->
+        <div class="field-row">
+
+          <!-- Status -->
+          <div class="field-group">
+            <label class="field-label" for="status">
+              Status <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="status" formControlName="status" class="field-select" [class.is-error]="fieldError('status')">
+                <option value="" disabled>Select status…</option>
+                <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+              </select>
+            </div>
+            <span class="field-error" *ngIf="fieldError('status')">{{ fieldError('status') }}</span>
+          </div>
+
+          <!-- Department -->
+          <div class="field-group">
+            <label class="field-label" for="department">
+              Department <span class="required">*</span>
+            </label>
+            <div class="select-wrapper">
+              <select id="department" formControlName="department" class="field-select" [class.is-error]="fieldError('department')">
+                <option value="" disabled>Select department…</option>
+                <option *ngFor="let d of departments" [value]="d">{{ d }}</option>
+              </select>
+            </div>
+            <span class="field-error" *ngIf="fieldError('department')">{{ fieldError('department') }}</span>
+          </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="onCancel()"
+            [disabled]="isSaving || !isDirty"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="isSaving"
+          >
+            <span *ngIf="!isSaving">Save Changes</span>
+            <span *ngIf="isSaving" class="spinner-wrap">
+              <span class="spinner"></span> Saving…
+            </span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Footer note -->
+    <p class="footer-note">All fields marked <span class="required">*</span> are required.</p>
+
+  </main>
+</div>
